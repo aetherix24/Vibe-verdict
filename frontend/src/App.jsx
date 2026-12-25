@@ -79,14 +79,14 @@ const topGenre =
    const loadCommunityData = async () => {
   try {
     const communityResponse = await fetch(
-      "https://vibe-verdict-production.up.railway.app/community"
+      "http://localhost:8000/community"
     );
 
     const communityData = await communityResponse.json();
     setCommunity(communityData.community);
 
     const statsResponse = await fetch(
-      "https://vibe-verdict-production.up.railway.app/stats"
+      "http://localhost:8000/stats"
     );
 
     const statsData = await statsResponse.json();
@@ -104,7 +104,7 @@ useEffect(() =>{
     const loadReactions = async () => {
   try {
     const response = await fetch(
-      "https://vibe-verdict-production.up.railway.app/reactions"
+      "http://localhost:8000/reactions"
     );
 
     const data = await response.json();
@@ -124,7 +124,7 @@ const voteReaction = async (reactionType) => {
   try {
 
     await fetch(
-      `https://vibe-verdict-production.up.railway.app/react/${reactionType}`,
+      `http://localhost:8000/react/${reactionType}`,
       {
         method: "POST"
       }
@@ -165,7 +165,7 @@ const voteReaction = async (reactionType) => {
     }
 
     const response = await fetch( 
-      "https://vibe-verdict-production.up.railway.app/analyze",
+      "http://localhost:8000/analyze",
       {
         method: "POST",
         headers: {
@@ -207,12 +207,12 @@ const voteReaction = async (reactionType) => {
 };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-white px-6 py-12">
+    <div className="min-h-screen bg-zinc-950 text-white px-6 py-12 "> 
 
       {/* Hero */}
       <div className="max-w-3xl mx-auto text-center mb-10">
 
-        <h1 className="text-5xl font-bold text-purple-500 mb-4">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-purple-500 mb-4">
           🎵 Vibe Verdict 
         </h1>
 
@@ -244,10 +244,10 @@ const voteReaction = async (reactionType) => {
       <div className="grid grid-cols-1 xl:grid-cols-4 gap-6 items-start">
 
         {/* LEFT COULMN */} 
-        <div className="self-start -translate-y-40 -translate-x-18">
+        <div className="self-start min-w-0 w-full xl:-translate-y-45 xl:-translate-x-14  transition-transform duration-500">
 
         {/* Community Reactions */} 
-        <div className="bg-zinc-900 rounded-3xl p-6 border border-zinc-800">
+        <div className="bg-gradient-to-br from-zinc-900 via-[#171426] to-zinc-950 rounded-2xl p-5 border border-purple-500/30 mb-6 shadow-[0_0_25px_rgba(139,92,246,0,12)]  hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.22)] hover:-translate-y-1 transition-all duration-300">
         <h3 className="text-green-400 font-bold mb-4">
             💬 Community Reactions 
             <p className="text-zinc-400 text-sm mb-4">
@@ -299,10 +299,10 @@ const voteReaction = async (reactionType) => {
           </div>
 
           {/* CENTER COLUMN */}
-          <div className="xl:col-span-2">
+          <div className="xl:col-span-2 min-w-0 w-full">
 
       {/* Main Card */}
-      <div className=" bg-zinc-900 rounded-3xl  p-8  shadow-2xl">
+      <div className=" bg-gradient-to-br from-zinc-90 via-[#191326] to-zinc-950 rounded-3xl p-4 sm:p-6 lg:p-8 w-full min-w-0 border border-purple-500/30 shadow-[0_0_35px_rgba(168,85,247,0.15)] hover:border-purple-400/50 hover:shadow-[0_0_40px_rgba(168,85,247,0.22)] transiton-all duration-300">
 
         <h2 className="text-2xl font-semibold mb-2">
           🎵 Your Favorite Songs
@@ -370,7 +370,7 @@ const voteReaction = async (reactionType) => {
                 MUSIC DNA DETECTED
               </p>
 
-              <h2 className="text-4xl font-extrabold text-green-400 mb-4">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-green-400 mb-4 break-words">
                 {result.archetype}
               </h2> 
 
@@ -398,9 +398,8 @@ const voteReaction = async (reactionType) => {
                  },2000);
               }}
 
-              className="mt-4 px-4 py-2 bg-purple-500 hover:bg-purple-400 text-black rounded-xl font-bold transition"
-      disabled={loading}
-      className="... disabled:opacity-50 disabled:cursor-not-allowed"        > 
+              className="mt-4 px-4 py-2 bg-purple-500 hover:bg-purple-400 text-black rounded-xl font-bold transition disabled:opacity-50 disabled:cursor-not-allowed"
+      disabled={loading}> 
               {copied ? "✅ Copied!" : "📋 Copy Roast"} 
             
               </button>
@@ -492,7 +491,7 @@ duration-300">
                     {result.analysis.map((item, index) => (
                       <div
                         key={index}
-                        className="flex justify-between bg-zinc-900 p-3 rounded-lg">
+                        className="flex flex-wrap justify-between items-center gap-2 bg-zinc-900 p-3 rounded-lg min-w-0">
 
                         <span>{item.song}</span>
 
@@ -540,12 +539,9 @@ duration-300">
 
               {/* Global stats section */}
 {/* RIGHT COLUMN */} 
-<div className="space-y-6 self-start -translate-y-48 translate-x-18">
+<div className="space-y-6 self-start min-w-0 w-full xl:-translate-y-45 xl:translate-x-16 transition-transform duration-500">
         {globalStats &&(
-          <div className=" bg-zinc-900 rounded-2xl p-5 border border-zinc-700 mb-6 hover:-translate-y-1
-hover:shadow-xl
-transition-all
-duration-300">
+          <div className="bg-gradient-to-br from-zinc-900 via-[#171426] to-zinc-950 rounded-2xl p-5 rounded-2xl p-5 border border-purple-500/30 mb-6 shaodw-[0_0_25px_rgba(139,92,246,0.12)) hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.22)] hover:-translate-y-1 transition-y-1 transition-all duration-300">
 
             <h3 className=" text-green-400 font-bold mb-4 hover:-translate-y-1
 hover:shadow-xl
@@ -554,7 +550,7 @@ duration-300">
                   🌍 Community Stats 
             </h3> 
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center"> 
+            <div className="grid grid-cols-1 gap-4 text-center"> 
 
               <div>
                 <div className="text-2xl font-bold text-green-400 hover:-translate-y-1
@@ -611,7 +607,7 @@ duration-300">
         {community.length  > 0 &&(
           <div className=" mb-6">
 
-            <div className="bg-zinc-900 rounded-2xl p-6 border border-zinc-700"> 
+            <div className="bg-gradient-to-br from-zinc-900 via-[#191326] to-zinc-950 rounded-2xl p-6 border border-purple-500/30 shadow[0_0_25px_rgba(168,85,247,0.12)] hover:border-purple-400/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.22)] transition-all duration-300"> 
 
               <div className="text-red-400 text-sm font-semibold mb-2 hover:-translate-y-1
 hover:shadow-xl
